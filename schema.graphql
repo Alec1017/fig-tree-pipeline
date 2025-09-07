@@ -1,0 +1,62 @@
+# Pump.Fun Amm Trades
+type PumpAmmTrade @entity {
+  id: ID!
+  slot: Int!
+  signature: String!
+  signer: String!
+  timestamp: DateTime!
+  baseMint: String!
+  quoteMint: String!
+  baseAmountIn: BigInt
+  baseAmountOut: BigInt
+  maxQuoteAmountIn: BigInt
+  minQuoteAmountOut: BigInt
+  userBaseTokenReserves: BigInt!
+  userQuoteTokenReserves: BigInt!
+  poolBaseTokenReserves: BigInt!
+  poolQuoteTokenReserves: BigInt!
+  quoteAmountIn: BigInt
+  quoteAmountOut: BigInt
+  lpFeeBasisPoints: BigInt!
+  lpFee: BigInt!
+  protocolFeeBasisPoints: BigInt!
+  protocolFee: BigInt!
+  quoteAmountInWithLpFee: BigInt
+  quoteAmountOutWithoutLpFee: BigInt
+  userQuoteAmountIn: BigInt
+  userQuoteAmountOut: BigInt
+  pool: String!
+  user: String!
+  userBaseTokenAccount: String!
+  userQuoteTokenAccount: String!
+  protocolFeeRecipient: String!
+  protocolFeeRecipientTokenAccount: String!
+}
+
+# Pump.Fun Amm Migrations
+type PumpAmmMigration @entity {
+  id: ID!
+  slot: Int!
+  signer: String!
+  signature: String!
+  timestamp: DateTime!
+  index: Int!
+  creator: String!
+  baseMint: String!
+  quoteMint: String!
+  baseMintDecimals: Int!
+  quoteMintDecimals: Int!
+  baseAmountIn: BigInt!
+  quoteAmountIn: BigInt!
+  poolBaseAmount: BigInt!
+  poolQuoteAmount: BigInt!
+  minimumLiquidity: Int!
+  initialLiquidity: BigInt!
+  lpTokenAmountOut: BigInt!
+  poolBump: Int!
+  pool: String!
+  lpMint: String!
+  userBaseTokenAccount: String!
+  userQuoteTokenAccount: String!
+  coinCreator: String!
+}
